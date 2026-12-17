@@ -119,6 +119,7 @@
     font-weight: 500;
     letter-spacing: 0.02em;
     cursor: pointer;
+    text-decoration: none;
     transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 

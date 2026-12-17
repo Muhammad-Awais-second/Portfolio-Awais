@@ -55,11 +55,11 @@ export function PortfolioBanner() {
                                 <div className={styles.lineFiller}></div>
                             </div>
                         </a>
-                        <a target="_blank" rel="noopener noreferrer" className={styles.listItem} href="https://www.instagram.com/">
+                        <a target="_blank" rel="noopener noreferrer" className={styles.listItem} href="https://www.linkedin.com/in/muhammadawais-webdev/">
                             <div className={styles.listItemContent}>
                                 <div className={styles.textRollWrapper}>
-                                    <span className={styles.listItemText}>Follow me on Instagram</span>
-                                    <span className={styles.listItemTextHover}>Follow me on Instagram</span>
+                                    <span className={styles.listItemText}>Follow me on LinkedIn</span>
+                                    <span className={styles.listItemTextHover}>Follow me on LinkedIn</span>
                                 </div>
                                 <ArrowUpRight className={styles.icon} />
                             </div>

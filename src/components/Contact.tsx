@@ -1,28 +1,26 @@
 "use client";
 
 import styles from "./contact.module.css";
-import { ArrowRight, ArrowUpRight, Copy, Check } from "lucide-react";
-import { useState } from "react";
+import { ArrowRight, ArrowUpRight, Mail } from "lucide-react";
 import Link from "next/link";
 
-export function Contact() {
-    const [copied, setCopied] = useState(false);
+const emailSubject = encodeURIComponent("Project Inquiry — Let's Work Together");
+const emailBody = encodeURIComponent(
+    "Hi Muhammad Awais,\r\n\r\nI visited your portfolio and would love to discuss a project or collaboration with you.\r\n\r\nProject Details:\r\n- \r\n\r\nLooking forward to hearing from you!\r\n\r\nBest regards,"
+);
+const mailtoHref = `mailto:awaisarain953@gmail.com?subject=${emailSubject}&body=${emailBody}`;
 
-    const handleCopyEmail = () => {
-        navigator.clipboard.writeText("hello@awaisportfolio.com");
-        setCopied(true);
-        setTimeout(() => setCopied(false), 2200);
-    };
+export function Contact() {
 
     return (
         <section id="contact" className={styles.contactSection}>
             {/* Header Info */}
             <div className={styles.headerInfo}>
                 <div className={styles.headerCol}>
-                    <span>© CONTACT 連絡先</span>
+                    <span>© CONTACT</span>
                 </div>
                 <div className={styles.headerCol} style={{ textAlign: "center" }}>
-                    <span>(WDX® — 07)</span>
+                    <span>(MAP® — 07)</span>
                 </div>
                 <div className={styles.headerCol} style={{ textAlign: "right" }}>
                     <span>LET&apos;S TALK</span>
@@ -59,24 +57,14 @@ export function Contact() {
                             </div>
                         </Link>
 
-                        <button
-                            type="button"
+                        <a
+                            href={mailtoHref}
                             className={styles.copyBtn}
-                            onClick={handleCopyEmail}
-                            aria-label="Copy email address"
+                            aria-label="Send an email to Muhammad Awais"
                         >
-                            {copied ? (
-                                <>
-                                    <Check size={16} className={styles.copyCheckIcon} />
-                                    <span>EMAIL COPIED!</span>
-                                </>
-                            ) : (
-                                <>
-                                    <Copy size={15} />
-                                    <span>COPY EMAIL</span>
-                                </>
-                            )}
-                        </button>
+                            <Mail size={15} />
+                            <span>SEND EMAIL</span>
+                        </a>
                     </div>
                 </div>
 
@@ -127,11 +115,11 @@ export function Contact() {
                             </div>
                         </a>
 
-                        <a target="_blank" rel="noopener noreferrer" className={styles.listItem} href="https://www.instagram.com/awais_khan_48">
+                        <a target="_blank" rel="noopener noreferrer" className={styles.listItem} href="https://www.linkedin.com/in/muhammadawais-webdev/">
                             <div className={styles.listItemContent}>
                                 <div className={styles.textRollWrapper}>
-                                    <span className={styles.listItemText}>Follow me on Instagram</span>
-                                    <span className={styles.listItemTextHover}>Follow me on Instagram</span>
+                                    <span className={styles.listItemText}>Follow me on LinkedIn</span>
+                                    <span className={styles.listItemTextHover}>Follow me on LinkedIn</span>
                                 </div>
                                 <ArrowUpRight className={styles.icon} />
                             </div>
@@ -148,7 +136,7 @@ export function Contact() {
                         </div>
 
                         <div className={styles.socialsInline}>
-                            <Link href="https://linkedin.com" target="_blank" rel="noreferrer" className={styles.socialLinkInline}>
+                            <Link href="https://www.linkedin.com/in/muhammadawais-webdev/" target="_blank" rel="noreferrer" className={styles.socialLinkInline}>
                                 <span>LinkedIn</span>
                                 <ArrowUpRight size={13} />
                             </Link>

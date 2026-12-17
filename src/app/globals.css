@@ -278,4 +278,12 @@ h2 {
   body.custom-cursor-active [role="button"] {
     cursor: none !important;
   }
+
+  /* Exclusively show pointer cursor on Home page portfolio card */
+  body.custom-cursor-active [data-home-portfolio-card="true"],
+  body.custom-cursor-active [data-home-portfolio-card="true"] *,
+  body.custom-cursor-active [data-home-portfolio-card="true"] a,
+  body.custom-cursor-active [data-home-portfolio-card="true"] button {
+    cursor: pointer !important;
+  }
 }

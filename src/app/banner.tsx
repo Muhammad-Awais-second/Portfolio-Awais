@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { motion } from "framer-motion";
 import gsap from "gsap";
 import { Instagram, Github, Linkedin, ArrowRight } from "lucide-react";
@@ -165,7 +166,7 @@ export default function Banner() {
                     >
                         Merging design thinking with human insight to create digital experiences that don&apos;t just look great — they perform effortlessly.
                     </motion.p>
-                    <a href="#contact" className="primary-btn">
+                    <Link href="/contact" className="primary-btn">
                         <span className="btnText">LET&apos;S TALK</span>
                         <div className="btnIconCircle">
                             <div className="arrowTrack">
@@ -177,7 +178,7 @@ export default function Banner() {
                                 </div>
                             </div>
                         </div>
-                    </a>
+                    </Link>
                 </div>
             </div>
         </section >

@@ -78,11 +78,11 @@ export default function ContactPage() {
                                 </div>
                             </Link>
 
-                            <Link href="https://www.instagram.com/" target="_blank" className={styles.listItem}>
+                            <Link href="https://www.linkedin.com/in/muhammadawais-webdev/" target="_blank" rel="noopener noreferrer" className={styles.listItem}>
                                 <div className={styles.listItemContent}>
                                     <div className={styles.textRollWrapper}>
-                                        <span className={styles.listItemText}>Follow me on Instagram</span>
-                                        <span className={styles.listItemTextHover}>Follow me on Instagram</span>
+                                        <span className={styles.listItemText}>Follow me on LinkedIn</span>
+                                        <span className={styles.listItemTextHover}>Follow me on LinkedIn</span>
                                     </div>
                                     <ArrowUpRight className={styles.icon} />
                                 </div>
