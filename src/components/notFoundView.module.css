@@ -1,0 +1,293 @@
+.pageMain {
+    background-color: #000000;
+    color: #ffffff;
+    width: 100%;
+    font-family: 'Inter', sans-serif;
+}
+
+/* Full-viewport pinned showcase stage */
+.stage {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    min-height: 620px;
+    background-color: #000000;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    --orbit-radius: min(37.5vh, 34.5vw, 400px);
+    --card-w: clamp(120px, min(16.5vh, 12vw), 174px);
+    --card-h: clamp(86px, min(11.6vh, 8.5vw), 124px);
+}
+
+/* Subtle dark ambient depth behind center */
+.ambientGlow {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+        circle at 50% 53%,
+        rgba(255, 255, 255, 0.055) 0%,
+        rgba(255, 255, 255, 0.015) 32%,
+        transparent 62%
+    );
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Orbital Showcase Container */
+.orbitContainer {
+    position: absolute;
+    top: calc(50vh + 22px);
+    left: 50%;
+    width: 0;
+    height: 0;
+    transform: translate(-50%, -50%);
+    z-index: 4;
+}
+
+/* Thin architectural guide circle */
+.orbitTrack {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: calc(var(--orbit-radius) * 2);
+    height: calc(var(--orbit-radius) * 2);
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    pointer-events: none;
+}
+
+.orbitTrackInner {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: calc(var(--orbit-radius) * 1.48);
+    height: calc(var(--orbit-radius) * 1.48);
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    border: 1px dashed rgba(255, 255, 255, 0.05);
+    pointer-events: none;
+}
+
+/* Rotating Ring (controlled by GSAP ScrollTrigger) */
+.orbitRing {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    will-change: transform;
+}
+
+/* Individual Card Slot on the Circle */
+.cardSlot {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: var(--card-w);
+    height: var(--card-h);
+    margin-left: calc(var(--card-w) * -0.5);
+    margin-top: calc(var(--card-h) * -0.5);
+    will-change: transform;
+}
+
+.projectCard {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background-color: #111111;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
+    text-decoration: none;
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+        border-color 0.3s ease,
+        box-shadow 0.35s ease;
+}
+
+.projectCard:hover {
+    transform: scale(1.12);
+    border-color: rgba(255, 255, 255, 0.65);
+    box-shadow: 0 18px 38px rgba(0, 0, 0, 0.85);
+    z-index: 20;
+}
+
+.cardImage {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    display: block;
+    filter: brightness(0.84) contrast(1.04);
+    transition: filter 0.35s ease, transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.projectCard:hover .cardImage {
+    filter: brightness(1) contrast(1.05);
+    transform: scale(1.04);
+}
+
+.cardOverlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        180deg,
+        transparent 38%,
+        rgba(0, 0, 0, 0.85) 100%
+    );
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding: 0.45rem 0.55rem;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+}
+
+.projectCard:hover .cardOverlay {
+    opacity: 1;
+}
+
+.cardTitle {
+    font-size: 0.66rem;
+    font-weight: 500;
+    color: #ffffff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    letter-spacing: -0.01em;
+}
+
+/* Center 404 Anchor & Content */
+.centerAnchor {
+    position: absolute;
+    top: calc(50vh + 22px);
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 12;
+    width: 100%;
+    max-width: 360px;
+    padding: 0 1rem;
+    pointer-events: none;
+}
+
+.centerContent {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    width: 100%;
+}
+
+.centerContent a,
+.centerContent button {
+    pointer-events: auto;
+}
+
+.statusTag {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #888888;
+    margin-bottom: 0.5rem;
+}
+
+.errorCode {
+    font-size: clamp(4.6rem, 9.2vw, 8.2rem);
+    font-weight: 600;
+    line-height: 0.92;
+    letter-spacing: -0.06em;
+    color: #ffffff;
+    margin: 0 0 0.9rem;
+    user-select: none;
+}
+
+.message {
+    font-size: clamp(0.88rem, 1.02vw, 0.98rem);
+    line-height: 1.55;
+    color: #a0a0a0;
+    max-width: 310px;
+    margin-bottom: 1.6rem;
+    letter-spacing: -0.015em;
+}
+
+/* Bottom Scroll Hint */
+.scrollHint {
+    position: absolute;
+    bottom: 24px;
+    left: 0;
+    right: 0;
+    z-index: 14;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.55);
+    pointer-events: none;
+}
+
+.scrollIcon {
+    animation: gentleBob 1.9s ease-in-out infinite;
+}
+
+@keyframes gentleBob {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(4px);
+    }
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+    .stage {
+        --orbit-radius: min(36vh, 38vw, 340px);
+        --card-w: clamp(104px, 13.5vw, 146px);
+        --card-h: clamp(74px, 9.5vw, 102px);
+    }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .stage {
+        min-height: 580px;
+        --orbit-radius: min(41vw, 29.5vh, 198px);
+        --card-w: clamp(86px, 23vw, 110px);
+        --card-h: clamp(62px, 16vw, 78px);
+    }
+
+    .orbitContainer {
+        top: calc(50vh + 16px);
+    }
+
+    .centerAnchor {
+        top: calc(50vh + 16px);
+        max-width: 230px;
+    }
+
+    .errorCode {
+        font-size: clamp(3.6rem, 15vw, 4.8rem);
+        margin-bottom: 0.55rem;
+    }
+
+    .message {
+        font-size: 0.82rem;
+        max-width: 210px;
+        margin-bottom: 1.15rem;
+    }
+
+    .scrollHint {
+        bottom: 18px;
+        font-size: 0.64rem;
+    }
+}

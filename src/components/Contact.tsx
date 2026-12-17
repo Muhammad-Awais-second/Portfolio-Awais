@@ -140,10 +140,6 @@ export function Contact() {
                                 <span>LinkedIn</span>
                                 <ArrowUpRight size={13} />
                             </Link>
-                            <Link href="https://twitter.com" target="_blank" rel="noreferrer" className={styles.socialLinkInline}>
-                                <span>Twitter/X</span>
-                                <ArrowUpRight size={13} />
-                            </Link>
                         </div>
                     </div>
                 </div>
